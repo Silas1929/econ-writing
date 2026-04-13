@@ -77,7 +77,9 @@ Review the style of my introduction: [paste text]
 
 ## Example output
 
-Open `examples/comparison.html` in a browser to see before/after comparisons with annotated change logs showing which rule drives each edit.
+![demo](examples/demo-screenshot.png)
+
+Left: AI-generated economics prose. Right: revised by the skill. Each change is annotated with the rule that triggered it. Open `examples/demo.html` in a browser for the full interactive version.
 
 ## File structure
 

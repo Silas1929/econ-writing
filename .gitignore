@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Eval workspace (skill-creator artifacts)
+econ-writing-workspace/
+evals/
+
+# Test files
+test*.rtf
+test*.md
+test*.txt
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
