@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>econ-writing Skill Demo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', serif; background: #f5f5f0; color: #1a1a1a; padding: 40px 32px; max-width: 1200px; margin: 0 auto; }
+
+  h1 { font-size: 24px; font-weight: 600; text-align: center; margin-bottom: 6px; }
+  .subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 12px; }
+  .desc { text-align: center; color: #888; font-size: 13px; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+
+  /* Legend */
+  .legend { display: flex; justify-content: center; gap: 24px; margin-bottom: 32px; font-size: 13px; color: #555; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+  .swatch-del { background: #fde8e8; border: 1px solid #f5c6c6; }
+  .swatch-ins { background: #d4edda; border: 1px solid #b7dfbf; }
+  .swatch-tag { background: #e2e8ee; border: 1px solid #cdd5de; }
+
+  /* Columns */
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 36px; }
+  .column { background: #fff; border-radius: 8px; padding: 28px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .column-header { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid; }
+  .before .column-header { color: #a0522d; border-color: #a0522d; }
+  .after .column-header { color: #1a7a3a; border-color: #1a7a3a; }
+  .column p { font-size: 15px; line-height: 1.8; color: #2a2a2a; margin-bottom: 14px; }
+  .column p:last-child { margin-bottom: 0; }
+
+  /* Inline highlights */
+  del { background: #fde8e8; color: #9b3a3a; text-decoration: line-through; padding: 1px 3px; border-radius: 2px; text-decoration-color: #d4a0a0; }
+  ins { background: #d4edda; color: #1a6b30; text-decoration: none; padding: 1px 3px; border-radius: 2px; }
+  .tag { display: inline-block; background: #e8ecf0; color: #556; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 3px; font-family: 'SF Mono','Menlo',monospace; vertical-align: middle; margin-left: 2px; }
+
+  /* Stats bar */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+  .stat-card { background: #fff; border-radius: 8px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .stat-number { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 0.8px; }
+  .stat-red .stat-number { color: #a0522d; }
+  .stat-green .stat-number { color: #1a7a3a; }
+  .stat-blue .stat-number { color: #2c5f8a; }
+
+  /* Change log */
+  .changelog { background: #fff; border-radius: 8px; padding: 28px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .changelog h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: #333; }
+  .changelog table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .changelog th { text-align: left; padding: 8px 10px; background: #f5f5f0; font-weight: 600; color: #555; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .changelog td { padding: 8px 10px; border-bottom: 1px solid #f0f0ea; vertical-align: top; line-height: 1.5; }
+  .changelog td:first-child { color: #9b3a3a; width: 38%; }
+  .changelog td:nth-child(2) { color: #1a6b30; width: 38%; }
+  .changelog td:last-child { width: 24%; }
+
+  .footer { text-align: center; margin-top: 40px; font-size: 12px; color: #aaa; }
+
+  @media (max-width: 800px) {
+    .columns { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<h1>econ-writing</h1>
+<p class="subtitle">Claude Code Skill for Economics Academic Writing</p>
+<p class="desc">Left: typical AI-generated economics prose. Right: revised by the econ-writing skill. Every highlighted change is annotated with the rule that triggered it.</p>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-swatch swatch-del"></span> Removed</div>
+  <div class="legend-item"><span class="legend-swatch swatch-ins"></span> Replaced / Added</div>
+  <div class="legend-item"><span class="legend-swatch swatch-tag"></span> Rule applied</div>
+</div>
+
+<!-- ==================== STATS ==================== -->
+<div class="stats">
+  <div class="stat-card stat-red">
+    <div class="stat-number">12</div>
+    <div class="stat-label">AI Patterns Fixed</div>
+  </div>
+  <div class="stat-card stat-green">
+    <div class="stat-number">0</div>
+    <div class="stat-label">Citations Changed</div>
+  </div>
+  <div class="stat-card stat-blue">
+    <div class="stat-number">0</div>
+    <div class="stat-label">Findings Altered</div>
+  </div>
+  <div class="stat-card stat-blue">
+    <div class="stat-number">-31%</div>
+    <div class="stat-label">Word Count</div>
+  </div>
+</div>
+
+<!-- ==================== SIDE BY SIDE ==================== -->
+<div class="columns">
+  <div class="column before">
+    <div class="column-header">Before (AI-Generated)</div>
+    <p>This paper studies the impact of large-scale infrastructure investment on regional economic development in developing countries. <del>It is important to note that understanding this relationship is crucial for economic policymaking worldwide, as</del> <span class="tag">throat-clearing + stakes inflation</span> governments increasingly <del>utilize</del> <span class="tag">thesaurus</span> infrastructure spending as a lever for growth. We <del>leverage</del> <span class="tag">thesaurus</span> a <del>novel</del> <span class="tag">self-praise</span> dataset of geo-coded project-level records matched to satellite-derived nighttime luminosity data over the period 2005&ndash;2020 <del>within a comprehensive</del> <span class="tag">self-praise + noun pileup</span> difference-in-differences framework to <del>shed light on the nuanced relationship</del> <span class="tag">padding verb + self-praise</span> between infrastructure placement and local economic activity.</p>
+
+    <p><del>We find that infrastructure projects generate significant positive effects on economic activity. We show that</del> <span class="tag">anaphora + ambiguous "significant"</span> nighttime luminosity increases by 0.12 log points within a 10km radius of completed projects. <del>We document that</del> <span class="tag">anaphora</span> this effect is concentrated in the first three years after project completion. <del>We estimate that</del> <span class="tag">anaphora</span> the implied rate of return is approximately 24 percent. <del>Importantly,</del> <span class="tag">filler adverb</span> our results <del>underscore the paramount importance of</del> <span class="tag">padding verb + stakes inflation</span> project completion &mdash; partially completed projects yield no measurable gains<del>, highlighting the need for sustained commitment to infrastructure programs</del>. <span class="tag">trailing -ing label</span></p>
+
+    <p><del>While</del> <span class="tag">"While" pivot</span> our findings are <del>broadly</del> consistent with the existing literature on infrastructure and development \citep{donaldson2018, storeygard2016, henderson2012}, our contribution is <del>novel in several respects. We provide comprehensive evidence</del> <span class="tag">self-praise</span> on the spatial decay of infrastructure externalities<del>, contributing to the growing body of evidence on agglomeration economies</del>. <span class="tag">trailing -ing label</span> <del>Despite the limitations inherent in using</del> nighttime luminosity <del>as a proxy for economic activity,</del> our <del>robust</del> <span class="tag">misused "robust"</span> framework provides <del>groundbreaking</del> <span class="tag">self-praise</span> insights into the mechanisms through which infrastructure investment drives regional development<del>, revealing important implications for the design of place-based policies in the developing world</del>. <span class="tag">trailing -ing label</span></p>
+  </div>
+
+  <div class="column after">
+    <div class="column-header">After (With econ-writing Skill)</div>
+    <p>This paper studies the impact of large-scale infrastructure investment on regional economic development in developing countries. <ins>Governments increasingly use infrastructure spending as a lever for growth, yet evidence on local effects remains limited.</ins> We <ins>match</ins> a geo-coded, project-level dataset to satellite-derived nighttime luminosity data over 2005&ndash;2020 and <ins>estimate a difference-in-differences model to measure</ins> the relationship between infrastructure placement and local economic activity.</p>
+
+    <p><ins>Nighttime luminosity increases by 0.12 log points</ins> within a 10km radius of completed projects. <ins>The effect is</ins> concentrated in the first three years after completion, and <ins>the implied rate of return is</ins> approximately 24 percent. <ins>Partially completed projects, however, yield no measurable gains. Project completion itself appears to be a binding constraint</ins> on whether infrastructure spending translates into local economic growth.</p>
+
+    <p>Our findings are consistent with the existing literature on infrastructure and development \citep{donaldson2018, storeygard2016, henderson2012}, <ins>but we extend prior work in several respects. We provide evidence</ins> on the spatial decay of infrastructure externalities <ins>and on agglomeration economies.</ins> Nighttime luminosity is an imperfect proxy for economic activity, <ins>but the difference-in-differences design allows us to estimate</ins> how infrastructure investment affects local development and to draw implications for the design of place-based policies in the developing world.</p>
+  </div>
+</div>
+
+<!-- ==================== CHANGE LOG ==================== -->
+<div class="changelog">
+  <h2>Change Log</h2>
+  <table>
+    <tr><th>Before</th><th>After</th><th>Rule</th></tr>
+    <tr>
+      <td><del>It is important to note that understanding this relationship is crucial for economic policymaking worldwide, as</del></td>
+      <td>(deleted; replaced with factual gap statement)</td>
+      <td><span class="tag">throat-clearing</span> <span class="tag">stakes inflation</span></td>
+    </tr>
+    <tr>
+      <td><del>utilize</del></td>
+      <td><ins>use</ins></td>
+      <td><span class="tag">thesaurus syndrome</span></td>
+    </tr>
+    <tr>
+      <td><del>leverage</del> a <del>novel</del> dataset</td>
+      <td><ins>match</ins> a dataset</td>
+      <td><span class="tag">thesaurus</span> <span class="tag">self-praise adj</span></td>
+    </tr>
+    <tr>
+      <td><del>within a comprehensive</del> difference-in-differences framework to <del>shed light on the nuanced relationship</del></td>
+      <td>and <ins>estimate a difference-in-differences model to measure</ins> the relationship</td>
+      <td><span class="tag">self-praise</span> <span class="tag">padding verb</span> <span class="tag">noun pileup</span></td>
+    </tr>
+    <tr>
+      <td><del>We find that...We show that...We document that...We estimate that</del></td>
+      <td>Nighttime luminosity increases...The effect is...the implied rate of return is...</td>
+      <td><span class="tag">anaphora (4x "We")</span></td>
+    </tr>
+    <tr>
+      <td><del>significant positive effects</del></td>
+      <td>(replaced with the specific number: 0.12 log points)</td>
+      <td><span class="tag">ambiguous "significant"</span></td>
+    </tr>
+    <tr>
+      <td><del>Importantly,</del> our results <del>underscore the paramount importance of</del></td>
+      <td>Project completion itself appears to be a binding constraint</td>
+      <td><span class="tag">filler adverb</span> <span class="tag">padding verb</span> <span class="tag">stakes inflation</span></td>
+    </tr>
+    <tr>
+      <td><del>highlighting the need for sustained commitment to infrastructure programs</del></td>
+      <td>(deleted)</td>
+      <td><span class="tag">trailing -ing label</span></td>
+    </tr>
+    <tr>
+      <td><del>While</del> our findings are <del>broadly</del> consistent...our contribution is <del>novel in several respects</del></td>
+      <td>Our findings are consistent...<ins>but we extend prior work in several respects</ins></td>
+      <td><span class="tag">"While" pivot</span> <span class="tag">self-praise</span></td>
+    </tr>
+    <tr>
+      <td><del>comprehensive evidence</del>...<del>contributing to the growing body of evidence on agglomeration economies</del></td>
+      <td><ins>evidence</ins>...<ins>and on agglomeration economies</ins></td>
+      <td><span class="tag">self-praise</span> <span class="tag">trailing -ing label</span></td>
+    </tr>
+    <tr>
+      <td><del>robust</del> framework provides <del>groundbreaking</del> insights...<del>revealing important implications for</del></td>
+      <td>the...design allows us to estimate...and to draw implications for</td>
+      <td><span class="tag">misused "robust"</span> <span class="tag">self-praise</span> <span class="tag">trailing -ing label</span></td>
+    </tr>
+    <tr>
+      <td>\citep{donaldson2018, storeygard2016, henderson2012}</td>
+      <td>\citep{donaldson2018, storeygard2016, henderson2012}</td>
+      <td><span class="tag">citation preserved</span></td>
+    </tr>
+  </table>
+</div>
+
+<p class="footer">Generated by econ-writing, a Claude Code skill for economics academic writing style.</p>
+
+</body>
+</html>
